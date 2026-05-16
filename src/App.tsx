@@ -5,6 +5,11 @@ import { DashboardView } from '@/views/DashboardView';
 import { MotoristasView } from '@/views/MotoristasView';
 import { VeiculosView } from '@/views/VeiculosView';
 import { JornadasView } from '@/views/JornadasView';
+import { AbastecimentosView } from '@/views/AbastecimentosView';
+import { ManutencoesView } from '@/views/ManutencoesView';
+import { MetasView } from '@/views/MetasView';
+import { RelatoriosView } from '@/views/RelatoriosView';
+import { ConfiguracoesView } from '@/views/ConfiguracoesView';
 import { PlaceholderView } from '@/views/PlaceholderView';
 import { mockGpsAlerts } from '@/lib/mockData';
 import { Toaster } from '@/components/ui/sonner';
@@ -23,15 +28,15 @@ function App() {
       case 'jornadas':
         return <JornadasView />;
       case 'abastecimentos':
-        return <PlaceholderView title="Abastecimentos" />;
+        return <AbastecimentosView />;
       case 'manutencoes':
-        return <PlaceholderView title="Manutenções" />;
+        return <ManutencoesView />;
       case 'metas':
-        return <PlaceholderView title="Metas & Bônus" />;
+        return <MetasView />;
       case 'relatorios':
-        return <PlaceholderView title="Relatórios" />;
+        return <RelatoriosView />;
       case 'configuracoes':
-        return <PlaceholderView title="Configurações" />;
+        return <ConfiguracoesView />;
       default:
         return <DashboardView />;
     }

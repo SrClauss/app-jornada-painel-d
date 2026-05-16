@@ -141,3 +141,67 @@ export interface DashboardKPI {
   revenueYesterday: number;
   activeAlerts: number;
 }
+
+export interface RefuelingRecord {
+  id: string;
+  journeyId: string;
+  driverId: string;
+  vehicleId: string;
+  date: string;
+  time: string;
+  km: number;
+  gnv: number;
+  gasoline: number;
+  ethanol: number;
+  total: number;
+  station: string;
+  receipt?: string;
+}
+
+export interface Report {
+  id: string;
+  type: 'COMPARATIVO' | 'DESEMPENHO' | 'FINANCEIRO';
+  month: string;
+  driverId?: string;
+  kmDeclared: number;
+  km99: number;
+  kmDelta: number;
+  revenueDeclared: number;
+  revenuePlatforms: number;
+  revenueDelta: number;
+  hasInconsistency: boolean;
+}
+
+export interface PerformanceMetrics {
+  driverId: string;
+  hours: number;
+  km: number;
+  revenue: number;
+  punctuality: number;
+  incidents: number;
+  score: number;
+  rank: number;
+}
+
+export interface AppSettings {
+  companyName: string;
+  companyLogo?: string;
+  monthlyHoursGoal: number;
+  weeklyHoursGoal: number;
+  dailyHoursGoal: number;
+  alertThresholds: {
+    gpsInactivityMinutes: number;
+    cnhExpirationDays: number;
+    ipvaExpirationDays: number;
+    revisionKmWarning: number;
+  };
+  notifications: {
+    email: boolean;
+    sms: boolean;
+    push: boolean;
+  };
+  csvFormat: {
+    separator: string;
+    encoding: string;
+  };
+}
