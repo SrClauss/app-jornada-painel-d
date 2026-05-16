@@ -1,0 +1,44 @@
+import { Bell, SignOut } from '@phosphor-icons/react';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+
+interface AppHeaderProps {
+  alertCount?: number;
+}
+
+export function AppHeader({ alertCount = 0 }: AppHeaderProps) {
+  return (
+    <header className="sticky top-0 z-40 h-16 bg-card border-b border-border shadow-sm">
+      <div className="h-full px-6 flex items-center justify-end gap-4">
+        <button className="relative p-2 hover:bg-muted rounded-lg transition-colors">
+          <Bell size={20} className="text-foreground" />
+          {alertCount > 0 && (
+            <Badge 
+              variant="destructive" 
+              className="absolute -top-1 -right-1 h-5 w-5 p-0 flex items-center justify-center text-xs"
+            >
+              {alertCount}
+            </Badge>
+          )}
+        </button>
+        
+        <div className="flex items-center gap-3 pl-4 border-l border-border">
+          <div className="text-right">
+            <p className="text-sm font-medium text-foreground">ADMIN</p>
+            <p className="text-xs text-muted-foreground">Administrador</p>
+          </div>
+          <Avatar>
+            <AvatarFallback className="bg-accent text-accent-foreground font-semibold">
+              AD
+            </AvatarFallback>
+          </Avatar>
+        </div>
+        
+        <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive">
+          <SignOut size={20} />
+        </Button>
+      </div>
+    </header>
+  );
+}
